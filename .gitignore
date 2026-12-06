@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.swp
+~$*
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Network captures and sensitive screenshots
+*.pcap
+*.pcapng
+TP1-mqtt/screenshots/10_wireshark_connect.png
+
+# Academic reports
+*.pdf
+*.docx
+
+# Archives
+*.zip
+
+# Instructor-provided code and derived versions
+TP2/scripts/sim_serre_sans_deadband.py
+TP2/scripts/sim_serre_tp2.py
+TP2/scripts/test_heartbeat.py
