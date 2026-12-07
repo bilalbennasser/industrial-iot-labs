@@ -22,6 +22,8 @@
   </a>
 </p>
 
+[![Industrial IoT CI](https://github.com/bilalbennasser/industrial-iot-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/bilalbennasser/industrial-iot-labs/actions/workflows/ci.yml)
+
 ## Overview
 
 A collection of hands-on Industrial IoT laboratory projects
@@ -225,7 +227,7 @@ The standalone tests do not require physical hardware,
 an MQTT broker or a Modbus server.
 
 All 22 unit tests passed locally on December 7, 2026.
-Remote CI validation is pending.
+Remote CI validation passed successfully on GitHub Actions.
 
 ## Experimental Scope and Limitations
 
