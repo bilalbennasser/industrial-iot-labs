@@ -36,3 +36,9 @@ TP1-mqtt/screenshots/10_wireshark_connect.png
 TP2/scripts/sim_serre_sans_deadband.py
 TP2/scripts/sim_serre_tp2.py
 TP2/scripts/test_heartbeat.py
+
+# TP3 instructor-provided and derived laboratory code
+TP3/scripts/crc16_modbus.py
+TP3/scripts/test_crc16_td4.py
+TP3/scripts/modbus_client.py
+TP3/scripts/modbus_client_robust.py

@@ -1,0 +1,40 @@
+name: Industrial IoT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Python Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run sensor processing tests
+        env:
+          PYTHONPATH: TP2/scripts
+        run: |
+          python -m unittest discover -s TP2/tests -v
+
+      - name: Run Modbus CRC16 tests
+        env:
+          PYTHONPATH: TP3/scripts
+        run: |
+          python -m unittest discover -s TP3/tests -v
