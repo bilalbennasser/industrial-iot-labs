@@ -147,7 +147,7 @@ The Python Modbus client was tested during a server
 shutdown and restart. Automatic reconnection and
 JSON telemetry recovery were observed.
 
-*Local experimental evidence: Automatic reconnection (`14b_modbus_auto_reconnection.png`).*
+![Automatic reconnection](TP3/screenshots/14b_modbus_auto_reconnection.png)
 
 ## Industrial Network Security
 
@@ -264,6 +264,18 @@ Technical interests:
 
 [GitHub](https://github.com/bilalbennasser) |
 [LinkedIn](https://www.linkedin.com/in/bilalbennasser)
+
+## Academic Collaboration
+
+The academic laboratory experiments were conducted
+in collaboration with:
+
+- **Bilal Bennasser**
+- **Wissal Madhar**
+
+Academic supervision: **Fatima Lakrami**.
+
+The repository is maintained by Bilal Bennasser.
 
 ## Acknowledgments
 

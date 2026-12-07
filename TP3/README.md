@@ -75,11 +75,11 @@ Coil address 0 controls the simulated pump state.
 
 ### Modbus TCP response analysis
 
-*Local experimental evidence: Modbus response (`08b_modbus_read_response.png`).*
+![Modbus response](screenshots/08b_modbus_read_response.png)
 
 ### Transaction ID validation
 
-*Local experimental evidence: Transaction ID (`11_modbus_transaction_id.png`).*
+![Transaction ID](screenshots/11_modbus_transaction_id.png)
 
 ## CRC16 Validation
 
@@ -104,11 +104,11 @@ The improved client implements:
 
 ### Reconnection test
 
-*Local experimental evidence: Automatic reconnection (`14b_modbus_auto_reconnection.png`).*
+![Automatic reconnection](screenshots/14b_modbus_auto_reconnection.png)
 
 ### Exception handling test
 
-*Local experimental evidence: Exception handling (`15_modbus_python_exception_handling.png`).*
+![Exception handling](screenshots/15_modbus_python_exception_handling.png)
 
 ## Experimental Results
 
