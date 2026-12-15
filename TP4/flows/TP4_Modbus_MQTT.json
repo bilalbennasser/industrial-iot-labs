@@ -1,0 +1,333 @@
+[
+    {
+        "id": "a410000000000001",
+        "type": "tab",
+        "label": "TP4 - Modbus MQTT",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "a410000000000002",
+        "type": "modbus-read",
+        "z": "a410000000000001",
+        "name": "Lecture pompe P2",
+        "topic": "",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "0",
+        "quantity": "5",
+        "rate": "2",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "server": "a410000000000004",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 110,
+        "y": 60,
+        "wires": [
+            [
+                "a410000000000003",
+                "a410000000000005"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "a410000000000003",
+        "type": "debug",
+        "z": "a410000000000001",
+        "name": "Registres bruts",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 400,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "a410000000000005",
+        "type": "function",
+        "z": "a410000000000001",
+        "name": "Mise à l'échelle",
+        "func": "const r = msg.payload;\n\nif (!Array.isArray(r) || r.length !== 5) {\n    node.warn(\"Registres invalides\");\n    return null;\n}\n\nconst energie = flow.get(\"energie_kwh\");\nconst energieTs = flow.get(\"energie_ts\");\n\nif (!Number.isFinite(energie) ||\n    !energieTs ||\n    Date.now() - energieTs > 5000) {\n    return null;\n}\n\nmsg.topic = \"acme/eljadida/station1/p2/telemetrie\";\n\nmsg.payload = {\n    temperature: r[0] / 10,\n    pression: r[1] / 100,\n    debit: r[2] / 10,\n    courant: r[3] / 10,\n    consigne: r[4] / 100,\n    energie_kwh: Math.round(energie * 100) / 100,\n    source: \"modbus-tcp@1\",\n    ts: Date.now()\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "a410000000000006",
+                "a410000000000012",
+                "a410000000000015"
+            ]
+        ]
+    },
+    {
+        "id": "a410000000000006",
+        "type": "debug",
+        "z": "a410000000000001",
+        "name": "Debug JSON",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 450,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "a410000000000007",
+        "type": "mqtt out",
+        "z": "a410000000000001",
+        "name": "Publication MQTT P2",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a410000000000008",
+        "x": 680,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "a410000000000009",
+        "type": "modbus-read",
+        "z": "a410000000000001",
+        "name": "Lecture énergie P2",
+        "topic": "",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "10",
+        "quantity": "2",
+        "rate": "2",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "server": "a410000000000004",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 150,
+        "y": 540,
+        "wires": [
+            [
+                "a410000000000010"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "a410000000000010",
+        "type": "function",
+        "z": "a410000000000001",
+        "name": "Décodage Float32",
+        "func": "const r = msg.payload;\nif (!Array.isArray(r) || r.length !== 2) {\n    node.warn(\"Registres énergie invalides\");\n    return null;\n}\nconst buf = Buffer.alloc(4);\nbuf.writeUInt16BE(r[0], 0);\nbuf.writeUInt16BE(r[1], 2);\nconst energie = buf.readFloatBE(0);\nif (!Number.isFinite(energie)) {\n    node.warn(\"Energie invalide\");\n    return null;\n}\nflow.set(\"energie_kwh\", energie);\nflow.set(\"energie_ts\", Date.now());\nmsg.payload = {\n    registres: r,\n    energie_kwh: energie\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 540,
+        "wires": [
+            [
+                "a410000000000011"
+            ]
+        ]
+    },
+    {
+        "id": "a410000000000011",
+        "type": "debug",
+        "z": "a410000000000001",
+        "name": "Debug énergie",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 660,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "a410000000000012",
+        "type": "function",
+        "z": "a410000000000001",
+        "name": "Bande morte + Heartbeat",
+        "func": "const p = msg.payload.pression;\nif (!Number.isFinite(p)) {\n    node.warn(\"Pression invalide\");\n    return null;\n}\n\nconst now = Date.now();\nconst lastP = context.get(\"lastPressure\");\nconst lastTs = context.get(\"lastPublication\");\nconst current = Math.round(p * 100);\nlet reason = null;\n\nif (lastP === undefined || lastTs === undefined) {\n    reason = \"initialisation\";\n} else if (Math.abs(current - lastP) > 5) {\n    reason = \"variation pression\";\n} else if (now - lastTs > 60000) {\n    reason = \"heartbeat\";\n}\n\nlet total = (context.get(\"total\") || 0) + 1;\nlet sent = context.get(\"sent\") || 0;\ncontext.set(\"total\", total);\n\nif (reason !== null) {\n    context.set(\"lastPressure\", current);\n    context.set(\"lastPublication\", now);\n    sent++;\n    context.set(\"sent\", sent);\n    node.status({fill:\"green\", shape:\"dot\", text:reason + \" | \" + sent + \"/\" + total});\n    return msg;\n}\n\nnode.status({fill:\"yellow\", shape:\"ring\", text:\"filtre | \" + sent + \"/\" + total});\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 160,
+        "wires": [
+            [
+                "a410000000000007"
+            ]
+        ]
+    },
+    {
+        "id": "a410000000000013",
+        "type": "catch",
+        "z": "a410000000000001",
+        "name": "Catch Modbus",
+        "scope": [
+            "a410000000000002",
+            "a410000000000009"
+        ],
+        "uncaught": false,
+        "x": 130,
+        "y": 320,
+        "wires": [
+            [
+                "a410000000000015"
+            ]
+        ]
+    },
+    {
+        "id": "a410000000000014",
+        "type": "status",
+        "z": "a410000000000001",
+        "name": "Status Modbus",
+        "scope": [
+            "a410000000000002",
+            "a410000000000009"
+        ],
+        "x": 130,
+        "y": 380,
+        "wires": [
+            [
+                "a410000000000015"
+            ]
+        ]
+    },
+    {
+        "id": "a410000000000015",
+        "type": "function",
+        "z": "a410000000000001",
+        "name": "Diagnostic P2",
+        "func": "let etat;\n\nif (msg.error) {\n    etat = 'comm_perdue';\n} else if (msg.status) {\n    const texte = String(msg.status.text || '');\n    if (/error|failure|timeout|reconnect|closed|broken|disconnected/i.test(texte)) {\n        etat = 'comm_perdue';\n    } else {\n        return null;\n    }\n} else if (msg.payload && Number.isFinite(msg.payload.pression) && Number.isFinite(msg.payload.energie_kwh)) {\n    etat = 'ok';\n} else {\n    return null;\n}\n\nconst precedent = context.get('etat');\nif (etat === 'comm_perdue') {\n    flow.set('energie_kwh', null);\n    flow.set('energie_ts', null);\n}\nif (etat === precedent) return null;\n\ncontext.set('etat', etat);\nnode.status({fill: etat === 'ok' ? 'green' : 'red', shape:'dot', text:etat});\n\nreturn {\n    topic: 'acme/eljadida/station1/p2/statut',\n    payload: etat,\n    qos: 1,\n    retain: true\n};",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 360,
+        "wires": [
+            [
+                "a410000000000016",
+                "a410000000000017"
+            ]
+        ]
+    },
+    {
+        "id": "a410000000000016",
+        "type": "mqtt out",
+        "z": "a410000000000001",
+        "name": "MQTT statut P2",
+        "topic": "",
+        "qos": "1",
+        "retain": "true",
+        "broker": "a410000000000008",
+        "x": 670,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "a410000000000017",
+        "type": "debug",
+        "z": "a410000000000001",
+        "name": "Debug statut",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 670,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "a410000000000004",
+        "type": "modbus-client",
+        "name": "Pompe P2 TCP",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "host.docker.internal",
+        "tcpPort": "5020",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true
+    },
+    {
+        "id": "a410000000000008",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Docker",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "TP4_Passerelle_P2",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "acme/eljadida/passerelle/statut",
+        "birthQos": "1",
+        "birthRetain": "true",
+        "birthPayload": "online",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "acme/eljadida/passerelle/statut",
+        "willQos": "1",
+        "willRetain": "true",
+        "willPayload": "offline",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]

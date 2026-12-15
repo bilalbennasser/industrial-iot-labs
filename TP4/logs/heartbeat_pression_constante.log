@@ -1,0 +1,3 @@
+acme/eljadida/station1/p2/telemetrie {"temperature":30,"pression":0.2,"debit":0,"courant":0,"consigne":4.8,"energie_kwh":1262.98,"source":"modbus-tcp@1","ts":1797297823087}
+acme/eljadida/station1/p2/telemetrie {"temperature":30,"pression":0.2,"debit":0,"courant":0,"consigne":4.8,"energie_kwh":1262.98,"source":"modbus-tcp@1","ts":1797297883148}
+acme/eljadida/station1/p2/telemetrie {"temperature":30,"pression":0.2,"debit":0,"courant":0,"consigne":4.8,"energie_kwh":1262.98,"source":"modbus-tcp@1","ts":1797297943219}

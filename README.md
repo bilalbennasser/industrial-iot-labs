@@ -44,6 +44,7 @@ analysis, software implementations and engineering limitations.
 | [TP1](TP1-mqtt/) | MQTT Communication | QoS, LWT, Retain, Wireshark |
 | [TP2](TP2/) | Connected Device Simulation | 4-20 mA, NAMUR NE43, Deadband, Heartbeat |
 | [TP3](TP3/) | Modbus TCP and RTU | Register mapping, CRC16, Float32, fault handling |
+| [TP4](TP4/) | Industrial Edge Gateway | Node-RED, Modbus MQTT, telemetry optimization, diagnostics |
 
 ## System Architecture
 
@@ -149,6 +150,18 @@ JSON telemetry recovery were observed.
 
 ![Automatic reconnection](TP3/screenshots/14b_modbus_auto_reconnection.png)
 
+### Industrial Modbus to MQTT Gateway
+
+- Node-RED edge gateway with JavaScript data processing.
+- 150 messages without filtering versus 60 with filtering.
+- 60% observed MQTT message reduction.
+- Heartbeat validated at a mean interval of 60.066 seconds.
+- Automatic Modbus recovery and MQTT Last Will validated.
+
+![Industrial gateway](TP4/screenshots/14_final_nodered_flow.png)
+
+See [TP4 documentation](TP4/) for experimental details.
+
 ## Industrial Network Security
 
 A controlled local experiment demonstrated the absence
@@ -169,7 +182,7 @@ No real industrial equipment was targeted or controlled.
 | Containerization | Docker, Docker Compose |
 | Messaging | MQTT, Eclipse Mosquitto |
 | Industrial Protocol | Modbus TCP / RTU |
-| Programming | Python |
+| Programming | Python, JavaScript |
 | Libraries | Paho MQTT, Pymodbus 3.6.9 |
 | Network Analysis | Wireshark |
 | Communication Clients | MQTTX, mbpoll |
